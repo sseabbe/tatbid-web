@@ -3,28 +3,121 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TatBid</title>
+    <title>TatBid — Dövmeni anlat, teklifleri topla</title>
     <meta
       name="description"
-      content="TatBid — dövme yaptırmak isteyenlerle dövme sanatçılarını bir araya getiren platform."
+      content="TatBid, dövme yaptırmak isteyenlerle dövme sanatçılarını buluşturur. Aklındaki dövmeyi anlat, sanatçılardan fiyat teklifi al, karşılaştır ve seç. App Store'da ücretsiz."
     />
+    <meta name="theme-color" content="#0c0c0d" />
+    <meta property="og:title" content="TatBid — Dövmeni anlat, teklifleri topla" />
+    <meta
+      property="og:description"
+      content="Aklındaki dövmeyi anlat, dövme sanatçılarından teklif al, karşılaştır ve seç."
+    />
+    <meta property="og:image" content="https://tatbid.com/assets/app-ekran.webp" />
+    <meta property="og:url" content="https://tatbid.com/" />
+    <meta name="apple-itunes-app" content="app-id=6823348711" />
+    <link rel="icon" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/app-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <main class="page page-home">
-      <p class="brand">TatBid<span class="dot" aria-hidden="true"></span></p>
-      <h1>Dövme talebi. Doğru sanatçı.</h1>
-      <p class="lead">
-        TatBid, dövme yaptırmak isteyenlerle dövme sanatçılarını bir araya getiren dijital bir
-        platformdur.
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="TatBid ana sayfa">
+        <img src="/assets/logo-plus.svg" alt="" width="22" height="22" />
+        <span>TatBid</span>
+      </a>
+      <a class="header-cta" href="https://apps.apple.com/tr/app/id6823348711">Uygulamayı indir</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">App Store'da yayında</p>
+          <h1>Dövmeni anlat,<br /><span class="accent">teklifleri topla.</span></h1>
+          <p class="lead">
+            Aklındaki dövmeyi birkaç adımda tarif et. Dövme sanatçıları sana fiyat teklifi
+            göndersin; karşılaştır, mesajlaş, sana en uygun sanatçıyı seç.
+          </p>
+
+          <div class="stores">
+            <a
+              class="store-badge"
+              href="https://apps.apple.com/tr/app/id6823348711"
+              aria-label="App Store'dan indir"
+            >
+              <img src="/assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50" />
+            </a>
+            <span class="store-badge is-soon" aria-label="Google Play'de yakında">
+              <img src="/assets/google-play-badge.png" alt="Google Play'den alın" width="169" height="50" />
+              <span class="soon-label">Yakında</span>
+            </span>
+          </div>
+          <p class="store-note">Ücretsiz · iPhone için hazır, Android sürümü yolda.</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone">
+            <img
+              src="/assets/app-ekran.webp"
+              alt="TatBid uygulamasında Dövmeleri keşfet ekranı"
+              width="786"
+              height="1320"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">Nasıl çalışır?</h2>
+        <ol class="step-list">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Dövmeni tarif et</h3>
+            <p>Fikrini yaz, referans görsellerini ekle, şehrini ve zamanını seç.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Teklifleri topla</h3>
+            <p>Talebine uygun dövme sanatçıları sana fiyat teklifi gönderir.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Karşılaştır ve seç</h3>
+            <p>Portfolyolara bak, sanatçılarla mesajlaş, kararını ver.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="artists">
+        <div>
+          <h2>Dövme sanatçısı mısın?</h2>
+          <p>
+            Portfolyonu paylaş, şehrindeki dövme taleplerini gör ve yeni müşterilere teklif ver.
+            Sanatçı profili oluşturmak ücretsiz.
+          </p>
+        </div>
+        <a class="button" href="https://apps.apple.com/tr/app/id6823348711">Sanatçı olarak katıl</a>
+      </section>
+
+      <p class="disclaimer">
+        TatBid kullanıcılarla dövme sanatçılarını buluşturan bir aracı platformdur; dövme hizmetini
+        doğrudan sunmaz. Fiyat, randevu ve ödeme kullanıcı ile sanatçı arasında belirlenir.
       </p>
-      <nav class="links">
-        <a href="/gizlilik-politikasi/">Gizlilik Politikası</a>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="links" aria-label="Yasal">
         <a href="/kullanim-kosullari/">Kullanım Koşulları</a>
         <a href="/sanatci-kosullari/">Sanatçı Koşulları</a>
+        <a href="/gizlilik-politikasi/">Gizlilik Politikası</a>
         <a href="/hesap-silme/">Hesap Silme</a>
         <a href="mailto:support@tatbid.com">support@tatbid.com</a>
       </nav>
-    </main>
+      <p class="copyright">
+        © 2026 TatBid · Seyit Ali Başer<br />
+        App Store, Apple Inc.'in; Google Play, Google LLC'nin ticari markasıdır.
+      </p>
+    </footer>
   </body>
 </html>
