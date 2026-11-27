@@ -241,7 +241,7 @@ main > section,
 /* Google's badge PNG includes built-in padding; trim it visually. */
 .store-badge.is-soon img {
   height: 70px;
-  margin: -10px -8px;
+  margin: -10px 0;
   opacity: 0.45;
   filter: grayscale(1);
 }
@@ -409,5 +409,69 @@ main > section,
   .header-cta {
     padding: 8px 14px;
     font-size: 14px;
+  }
+}
+
+/* ---------- Simple landing ---------- */
+
+.simple {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 72px;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.simple .logo {
+  margin: 0 0 28px;
+  font-size: 32px;
+}
+
+.simple .stores {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.legal-links {
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.legal-links a {
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.legal-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .simple {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 36px;
+    min-height: 0;
+  }
+
+  .simple-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .simple .stores,
+  .legal-links {
+    align-items: center;
+  }
+
+  .simple-side {
+    order: -1;
   }
 }
