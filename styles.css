@@ -1,11 +1,25 @@
+/*
+ * TatBid web — same family as the app (redesign/editorial):
+ * black & white, Poppins 400/500 only, charcoal cards lit from the top,
+ * pills, solid white = action only.
+ * Spacing scale: page 20 · heading→content 16 · stack 12 · sub 36 · major 48 (96 on desktop).
+ */
 :root {
   color-scheme: dark;
-  --bg: #0c0c0d;
-  --text: #f1eff3;
-  --muted: #a8a6ad;
-  --mark: #ffbe8a;
-  --surface: #161617;
-  --max: 720px;
+  --bg: #080808;
+  --ink: #f5f5f5;
+  --ink-90: rgba(245, 245, 245, 0.9);
+  --ink-2: #9a9a9a;
+  --ink-dim: rgba(245, 245, 245, 0.45);
+  --rim: rgba(255, 255, 255, 0.07);
+  --card: linear-gradient(180deg, #1f1f1f, #121212);
+  --page: 20px;
+  --t2c: 16px;
+  --stack: 12px;
+  --sub: 36px;
+  --major: 48px;
+  --max: 1160px;
+  --read: 720px;
 }
 
 * {
@@ -17,307 +31,526 @@ body {
   margin: 0;
   min-height: 100%;
   background: var(--bg);
-  color: var(--text);
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-  line-height: 1.55;
+  color: var(--ink);
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The glows and fanned phones bleed past the edge; clip them so phones never get a sideways scroll. */
+html {
+  overflow-x: hidden;
+}
+body {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Soft top light, as in the app. */
+body::before,
+body::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+body::before {
+  top: -260px;
+  right: -200px;
+  width: 760px;
+  height: 620px;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03) 55%, transparent);
+}
+body::after {
+  top: 260px;
+  left: -220px;
+  width: 640px;
+  height: 520px;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.05), transparent);
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
-  color: var(--text);
+  color: var(--ink);
   text-underline-offset: 3px;
+  text-decoration-color: rgba(245, 245, 245, 0.35);
 }
-
 a:hover {
-  color: var(--mark);
+  text-decoration-color: var(--ink);
 }
 
-.page {
+.wrap {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 48px 20px 80px;
+  padding: 0 var(--page);
 }
 
-.page-home {
-  min-height: 100vh;
+/* ---------- Top bar ---------- */
+.topbar {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.brand {
-  margin: 0 0 24px;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-left: 6px;
-  border-radius: 50%;
-  background: var(--mark);
-  vertical-align: 4px;
-}
-
-h1 {
-  margin: 0 0 12px;
-  font-size: 32px;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-}
-
-.lead {
-  margin: 0 0 28px;
-  max-width: 36em;
-  color: var(--muted);
-  font-size: 17px;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.legal-nav {
-  margin-bottom: 32px;
-}
-
-.legal-nav a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.legal-nav a:hover {
-  color: var(--text);
-}
-
-.meta {
-  margin: 8px 0 28px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.intro,
-.section p {
-  white-space: pre-line;
-  color: var(--text);
-  font-size: 16px;
-}
-
-.intro {
-  margin: 0 0 36px;
-  color: var(--muted);
-}
-
-.section {
-  margin: 0 0 28px;
-  padding: 20px;
-  border-radius: 18px;
-  background: var(--surface);
-}
-
-.section h2 {
-  margin: 0 0 10px;
-  font-size: 18px;
-  line-height: 1.35;
-}
-
-.section p {
-  margin: 0;
-}
-
-/* ---------- Landing ---------- */
-
-.simple {
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: center;
   align-items: center;
-  gap: 96px;
-  min-height: 100vh;
-  padding: 48px 20px;
+  justify-content: space-between;
+  gap: var(--stack);
+  padding-top: 20px;
+  padding-bottom: 20px;
 }
-
-.simple-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.brand-logo {
-  display: grid;
-  place-items: center;
-  width: 160px;
-  height: 160px;
-  margin: 0 0 36px;
-  padding: 22px;
-  border-radius: 36px; /* iOS app icon corner ratio (~22.5%) */
-  background: var(--mark);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  line-height: 0;
-}
-
-.brand-logo img {
-  width: 100%;
-  height: auto;
-}
-
-.stores {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.store-badge {
+.logo {
   display: inline-flex;
-  line-height: 0;
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
-  transition: transform 0.15s ease;
 }
-
-.store-badge:hover {
-  transform: translateY(-1px);
-}
-
-.store-badge img {
-  height: 60px;
+.logo img {
+  height: 40px;
   width: auto;
 }
 
-.legal-links {
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 44px;
-}
-
-.legal-links a {
-  color: var(--muted);
-  font-size: 14px;
+/* ---------- Pills & buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 26px;
+  border-radius: 27px;
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
+}
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+/* Solid white = action only. */
+.btn-primary {
+  color: #0a0a0a;
+  background: linear-gradient(180deg, #ffffff, #e2e2e2);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+.btn-primary:hover {
+  background: #ffffff;
+}
+.btn-quiet {
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  cursor: default;
+}
+.btn-sm {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 21px;
+  font-size: 14px;
 }
 
-.legal-links a:hover {
-  color: var(--text);
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
 }
 
-/* iPhone 15 Pro proportions: 71.6 x 146.6 mm body, 6.1" 19.5:9 screen. */
-.iphone {
-  --w: 340px;
+/* ---------- Card ---------- */
+.card {
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--rim), 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Home: hero ---------- */
+.hero {
+  display: grid;
+  gap: var(--major);
+  padding-top: 28px;
+  padding-bottom: var(--major);
+}
+.hero h1 {
+  margin: 20px 0 0;
+  font-size: clamp(40px, 7.4vw, 76px);
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+.hero h1 span {
+  color: var(--ink-dim);
+}
+.hero .lead {
+  margin: 24px 0 0;
+  max-width: 30em;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--stack);
+  margin-top: 32px;
+}
+
+/* Phones: real app screens, only a rounded rim around them. */
+.phones {
   position: relative;
-  width: var(--w);
-  aspect-ratio: 71.6 / 146.6;
-  padding: calc(var(--w) * 0.045);
-  border-radius: calc(var(--w) * 0.175);
-  background: linear-gradient(145deg, #3a3a3c, #1c1c1e 40%, #2c2c2e);
-  box-shadow:
-    inset 0 0 0 2px #4a4a4c,
-    0 40px 90px rgba(255, 190, 138, 0.14),
-    0 20px 40px rgba(0, 0, 0, 0.6);
+  height: 560px;
 }
-
-.iphone-screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.phone {
+  position: absolute;
+  width: 250px;
+  border-radius: 40px;
   overflow: hidden;
-  border-radius: calc(var(--w) * 0.135);
-  background: #0c0c0d;
+  background: #080808;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 0 6px #141414, 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+.phone img {
+  width: 100%;
+  height: auto;
+}
+.phone.front {
+  left: 50%;
+  top: 0;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+.phone.left {
+  left: calc(50% - 300px);
+  top: 56px;
+  transform: rotate(-6deg) scale(0.9);
+  opacity: 0.85;
+}
+.phone.right {
+  left: calc(50% + 50px);
+  top: 56px;
+  transform: rotate(6deg) scale(0.9);
+  opacity: 0.85;
 }
 
-.iphone-screen > img {
+/* ---------- Sections ---------- */
+.section {
+  padding-top: var(--major);
+  padding-bottom: var(--major);
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.section-head p {
+  margin: 8px 0 0;
+  max-width: 34em;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.section-head + * {
+  margin-top: 28px;
+}
+
+/* ---------- Steps ---------- */
+.steps {
+  display: grid;
+  gap: var(--stack);
+}
+.step {
+  padding: 24px;
+}
+.step .num {
   display: block;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: var(--ink-dim);
+}
+.step h3 {
+  margin: 28px 0 0;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.step p {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* ---------- Work grid ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: rgba(245, 245, 245, 0.7);
+  background: #171717;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.works {
+  margin-top: var(--t2c);
+  columns: 2;
+  column-gap: var(--stack);
+}
+.works img {
+  width: 100%;
+  margin-bottom: var(--stack);
+  height: auto;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  break-inside: avoid;
+}
+
+/* ---------- Artist card ---------- */
+.artist {
+  display: grid;
+  gap: 32px;
+  padding: 28px 24px 0;
+  overflow: hidden;
+}
+.artist h2 {
+  margin: 20px 0 0;
+  font-size: clamp(30px, 4.4vw, 44px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.artist h2 span {
+  color: var(--ink-dim);
+}
+.artist ul {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--stack);
+}
+.artist li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  color: var(--ink-90);
+  font-size: 15px;
+}
+.artist li svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+.artist .actions {
+  margin-top: 28px;
+}
+.artist .shot {
+  justify-self: center;
+  align-self: end;
+  width: min(300px, 100%);
+  height: 420px;
+  border-radius: 36px 36px 0 0;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 0 6px #141414;
+}
+.artist .shot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top;
 }
 
-.iphone-status {
-  position: absolute;
-  inset: 0 0 auto 0;
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: var(--major);
+  padding-top: 36px;
+  padding-bottom: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: grid;
+  gap: 24px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.footer a {
+  color: var(--ink-90);
+  text-decoration: none;
+}
+.footer a:hover {
+  color: #fff;
+}
+.footer small {
+  font-size: 13px;
+}
+
+/* ---------- Legal pages ---------- */
+.page {
+  max-width: var(--read);
+  margin: 0 auto;
+  padding: 0 var(--page);
+}
+.legal-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: calc(var(--w) * 0.155);
-  padding: 0 calc(var(--w) * 0.085);
-  color: #fff;
-  font-size: calc(var(--w) * 0.046);
-  font-weight: 600;
+  padding: 20px 0;
 }
-
-.iphone-island {
-  position: absolute;
-  top: calc(var(--w) * 0.032);
-  left: 50%;
-  width: calc(var(--w) * 0.31);
-  height: calc(var(--w) * 0.09);
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #000;
-}
-
-.iphone-icons {
+.back {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px 0 12px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(180deg, #2a2a2a, #161616);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.back svg {
+  width: 18px;
+  height: 18px;
+}
+.page h1 {
+  margin: 36px 0 0;
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.meta {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.intro,
+.page .section p {
+  white-space: pre-line;
+  font-size: 15px;
+}
+.intro {
+  margin: 28px 0 0;
+  color: var(--ink-2);
+}
+.page .section {
+  margin: var(--stack) 0 0;
+  padding: 24px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--rim);
+}
+.intro + .section {
+  margin-top: var(--sub);
+}
+.page .section h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.page .section p {
+  margin: 0;
+  color: var(--ink-90);
 }
 
-.iphone-icons svg {
-  height: calc(var(--w) * 0.036);
-  width: auto;
-}
-
-.iphone-btn {
-  position: absolute;
-  width: 3px;
-  border-radius: 2px;
-  background: #3a3a3c;
-}
-
-.iphone-btn-action { left: -3px; top: 17%; height: 4.5%; }
-.iphone-btn-vol-up { left: -3px; top: 25%; height: 9%; }
-.iphone-btn-vol-down { left: -3px; top: 36%; height: 9%; }
-.iphone-btn-power { right: -3px; top: 28%; height: 14%; }
-
-@media (max-width: 820px) {
-  .simple {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 44px;
-    min-height: 0;
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  :root {
+    --page: 32px;
+    --major: 96px;
+  }
+  .topbar,
+  .legal-nav {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .hero {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
     padding-top: 40px;
   }
-
-  .simple-side {
+  .phones {
+    height: 640px;
+  }
+  .phone {
+    width: 280px;
+  }
+  .phone.left {
+    left: calc(50% - 320px);
+  }
+  .phone.right {
+    left: calc(50% + 40px);
+  }
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .step {
+    padding: 28px;
+  }
+  .works {
+    columns: 4;
+  }
+  .artist {
+    grid-template-columns: 1.1fr 1fr;
+    padding: 56px 56px 0;
+    gap: 48px;
+  }
+  .artist > div:first-child {
+    padding-bottom: 56px;
+  }
+  .artist .shot {
+    height: 520px;
+  }
+  .footer {
+    grid-template-columns: 1fr auto;
     align-items: center;
-    text-align: center;
   }
-
-  .stores {
-    align-items: center;
+  .page .footer {
+    grid-template-columns: 1fr;
   }
+}
 
-  .legal-links {
-    align-items: center;
+@media (max-width: 520px) {
+  .phones {
+    height: 470px;
   }
-
-  .brand-logo {
-    width: 128px;
-    height: 128px;
-    padding: 18px;
-    border-radius: 29px;
+  .phone {
+    width: 210px;
+    border-radius: 34px;
   }
-
-  .iphone {
-    --w: min(320px, 82vw);
+  .phone.left {
+    left: calc(50% - 205px);
+  }
+  .phone.right {
+    left: calc(50% - 5px);
+  }
+  .actions .btn {
+    flex: 1 1 100%;
   }
 }
