@@ -3,28 +3,137 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TatBid</title>
+    <title>TatBid — Dövmeni anlat, sanatçılar teklif versin</title>
     <meta
       name="description"
-      content="TatBid — dövme yaptırmak isteyenlerle dövme sanatçılarını bir araya getiren platform."
+      content="TatBid'de dövme fikrini anlat; şehrindeki dövme sanatçıları portfolyolarıyla teklif göndersin, sana uyanı sen seç."
+    />
+    <meta name="theme-color" content="#080808" />
+    <meta property="og:title" content="TatBid — Dövmeni anlat, sanatçılar teklif versin" />
+    <meta
+      property="og:description"
+      content="Dövme fikrini anlat; şehrindeki sanatçılar portfolyolarıyla teklif göndersin, sana uyanı sen seç."
+    />
+    <meta property="og:image" content="https://tatbid.com/img/og.jpg" />
+    <meta property="og:url" content="https://tatbid.com/" />
+    <meta name="apple-itunes-app" content="app-id=6823348711" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <main class="page page-home">
-      <p class="brand">TatBid<span class="dot" aria-hidden="true"></span></p>
-      <h1>Dövme talebi. Doğru sanatçı.</h1>
-      <p class="lead">
-        TatBid, dövme yaptırmak isteyenlerle dövme sanatçılarını bir araya getiren dijital bir
-        platformdur.
-      </p>
-      <nav class="links">
+    <header class="wrap topbar">
+      <a class="logo" href="/" aria-label="TatBid"><img src="/img/logo.png" alt="TatBid" width="62" height="40" /></a>
+      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/tr/app/id6823348711">Uygulamayı indir</a>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div>
+          <span class="tag"><i></i>App Store'da</span>
+          <h1>Dövmeni anlat, <span>sanatçılar teklif versin.</span></h1>
+          <p class="lead">
+            Ne istediğini, nereye ve hangi şehirde yaptırmak istediğini yaz. Sanatçılar
+            portfolyolarıyla teklif göndersin; sana uyanı sen seç.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://apps.apple.com/tr/app/id6823348711">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.286 7.008c-3.216 0 -4.286 3.23 -4.286 5.92c0 3.229 2.143 8.072 4.286 8.072c1.165 -.05 1.799 -.538 3.214 -.538c1.406 0 1.607 .538 3.214 .538s4.286 -3.229 4.286 -5.381c-.03 -.011 -2.649 -.434 -2.679 -3.23c-.02 -2.335 2.589 -3.179 2.679 -3.228c-1.096 -1.606 -3.162 -2.113 -3.75 -2.153c-1.535 -.12 -3.032 1.077 -3.75 1.077c-.729 0 -2.036 -1.077 -3.214 -1.077z" /><path d="M12 4a2 2 0 0 0 2 -2" /></svg>
+              App Store'dan indir
+            </a>
+            <span class="btn btn-quiet">Google Play · yakında</span>
+          </div>
+        </div>
+        <div class="phones" aria-hidden="true">
+          <div class="phone left"><img src="/img/app-offers.jpg" alt="" width="780" height="1688" loading="lazy" /></div>
+          <div class="phone front"><img src="/img/app-home.jpg" alt="" width="780" height="1688" /></div>
+          <div class="phone right"><img src="/img/app-artist.jpg" alt="" width="780" height="1688" loading="lazy" /></div>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head">
+          <h2>Nasıl çalışır</h2>
+          <p>Üç adım. Göz atmak için hesap gerekmez.</p>
+        </div>
+        <div class="steps">
+          <article class="card step">
+            <span class="num">01</span>
+            <h3>Anlat</h3>
+            <p>Fikrini, vücudun neresine ve hangi şehirde yaptırmak istediğini yaz. İstersen referans görsel ekle.</p>
+          </article>
+          <article class="card step">
+            <span class="num">02</span>
+            <h3>Teklif al</h3>
+            <p>Şehrindeki sanatçılar portfolyolarıyla, tarih ve fiyat önerisiyle sana teklif gönderir.</p>
+          </article>
+          <article class="card step">
+            <span class="num">03</span>
+            <h3>Seç</h3>
+            <p>İşlerine bak, sanatçıyla yazış, sana uyanı seç. Randevu ve ödeme ikinizin arasında kalır.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <div class="section-head">
+          <h2>Her stil için bir sanatçı</h2>
+          <p>İnce çizgiden dotwork'e, küçük sembollerden büyük parçalara.</p>
+        </div>
+        <div class="chips" aria-hidden="true">
+          <span class="chip">İnce çizgi</span>
+          <span class="chip">Dotwork</span>
+          <span class="chip">Blackwork</span>
+          <span class="chip">Minimal</span>
+          <span class="chip">Realizm</span>
+        </div>
+        <div class="works">
+          <img src="/img/t-f09.jpg" alt="Önkolda dağ ve hilal dövmesi" width="640" height="795" loading="lazy" />
+          <img src="/img/t-f02.jpg" alt="Kolda deniz feneri dövmesi" width="640" height="800" loading="lazy" />
+          <img src="/img/t-f11.jpg" alt="Kolda dikdörtgen çerçeveli dövme" width="640" height="640" loading="lazy" />
+          <img src="/img/t-f06.jpg" alt="Önkolda kırlangıç dövmesi" width="600" height="800" loading="lazy" />
+          <img src="/img/t-f03.jpg" alt="Sırtta kedi ve gün batımı dövmesi" width="640" height="669" loading="lazy" />
+          <img src="/img/t-f04.jpg" alt="Kaburgada kırlangıç ve hilal dövmesi" width="600" height="800" loading="lazy" />
+          <img src="/img/t-f07.jpg" alt="Kolda dağ manzarası dövmesi" width="537" height="800" loading="lazy" />
+          <img src="/img/t-f10.jpg" alt="Bacakta iki kedi dövmesi" width="597" height="800" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <div class="card artist">
+          <div>
+            <span class="tag"><i></i>Sanatçılar için</span>
+            <h2>Dövme sanatçısı mısın? <span>Şehrindeki taleplere teklif ver.</span></h2>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg>Şehrindeki dövme taleplerini tek yerde gör</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg>Portfolyonla, tarih ve fiyat önerinle teklif ver</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg>Müşteriyle uygulama içinden yazış</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10" /></svg>Profilin, işlerin ve yorumların bir arada</li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://apps.apple.com/tr/app/id6823348711">Sanatçı olarak başla</a>
+            </div>
+          </div>
+          <div class="shot" aria-hidden="true"><img src="/img/app-artist-requests.jpg" alt="" width="780" height="1688" loading="lazy" /></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <nav aria-label="Yasal">
         <a href="/gizlilik-politikasi/">Gizlilik Politikası</a>
         <a href="/kullanim-kosullari/">Kullanım Koşulları</a>
         <a href="/sanatci-kosullari/">Sanatçı Koşulları</a>
         <a href="/hesap-silme/">Hesap Silme</a>
         <a href="mailto:support@tatbid.com">support@tatbid.com</a>
       </nav>
-    </main>
+      <small>© 2026 TatBid</small>
+    </footer>
   </body>
 </html>
